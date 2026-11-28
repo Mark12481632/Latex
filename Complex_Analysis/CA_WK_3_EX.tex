@@ -66,7 +66,7 @@ The condition: $u_x = v_y$ can only hold at $y=-1/2$.  The condition $u_y=-v_x$ 
 Hence this function can, at best, only be differentiable on the line $(x,-1/2)$.\\
 As the partials in (3.1.1) are continuous the function is indeed differentiable on this line.\\
 \\
-(b) To be holomorphic at a point the function must be differentiable in an open interval around the given point.\\
+(b) To be holomorphic at a point the function must be differentiable in an open ball around the given point.\\
 As the line is 1-dimensional, this condition does NOT hold and so this function is nowhere holomorphic.\\
 \\
 (ii)(a) In this case: $u(x,y)=x^3 + y^2; \; v(x,y)=2xy$.  The C-R equations are:
@@ -130,7 +130,7 @@ The condition $u_x=v_y \implies y=x$ and the condition $u_y=-v_x \implies y=3x$.
 two conditions met.  As the partial derivatives in (3.1.3) are continuous we can conclude that $f$ is only differentiable
 at $z=0$.\\
 \\
-(b) There is no open interval around $z=0$ where $f$ is differentiable, hence $f$ is nowhere holomorphic.
+(b) There is no open ball around $z=0$ where $f$ is differentiable, hence $f$ is nowhere holomorphic.
 
 \newpage
 \noindent\textbf{3.2 (H).} Consider the function \(f:\mathbb{C}\to\mathbb{C}\) defined by
@@ -216,6 +216,63 @@ Suppose that \(u\) and \(v\) are differentiable on \(\widetilde{U}\), and that \
 
 \textbf{ANSWER:}\\
 \\
+(i) If we take $u=x^3-3xy^2$, then:
+\begin{align*}
+    u_x &= 3x^2-3y^2 \quad\quad u_{xx} = 6x \\
+    u_y &= -6xy \quad\quad\quad\quad u_{yy} = -6x \\
+    \implies \Delta u &= u_{xx} + u_{yy} = 0
+\end{align*}
+Hence $u$ is harmonic.  So, we can determine a harmonic conjugate v(x,y):
+\begin{align*}
+    u_x &= v_y \\
+    &= 3x^2-3y^2 \\
+\implies v &= 3x^2y -y^3 + k(x) \;\;\;\;\;\;\;\; \text{(where k(x) is to be determined)} \tag{3.6.1}\\
+\\
+    v_x &= 6xy \\
+    &= -u_y (= 6xy) \\
+\implies v &= 3x^2y + m(y) \;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\; \text{(where m(y) is to be determined)} \tag{3.6.2}
+\end{align*}
+From (3.6.1) and (3.6.2) we conclude that: $v=3x^2y - y^3$ - which is the conjugate harmonic (up to a constant).\\
+\\
+(ii) Here we have: $u = \cos(x) \sin(y)$, then:
+\begin{align*}
+    u_x &= -\sin(x)\sin(y) \quad u_{xx} = -\cos(x)\sin(y) \\
+    u_y &= \cos(x)\cos(y) \quad u_{yy} = -\cos(x)\sin(y) \\
+    \implies \Delta u &= u_{xx} + u_{yy} = -2\cos(x)\sin(y)
+\end{align*}
+As $\Delta u \not\equiv 0$, then $u(x,y)$ is NOT harmonic and no harmonic conjugate exists.\\
+\\
+(iii) Here we have: $u=e^{2xy}\cos(x^2 - y^2)$, then:
+\begin{align*}
+u_x &= e^{2xy}\bigl[2y\cos(x^2-y^2)-2x\sin(x^2-y^2)\bigr],\\
+u_{xx} &= e^{2xy}\bigl[4(y^2-x^2)\cos(x^2-y^2)-(8xy+2)\sin(x^2-y^2)\bigr],\\
+u_y &= e^{2xy}\bigl[2x\cos(x^2-y^2)+2y\sin(x^2-y^2)\bigr],\\
+u_{yy} &= e^{2xy}\bigl[4(x^2-y^2)\cos(x^2-y^2)+(8xy+2)\sin(x^2-y^2)\bigr] \\
+\implies \Delta u &= u_{xx} + u_{yy} = 8e^{2xy}(x^2-y^2)\cos(x^2-y^2)
+\end{align*}
+As $\Delta u \not\equiv 0$, then $u(x,y)$ is NOT harmonic and no harmonic conjugate exists.\\
+\\
+(iv) Here: $u=y + \cosh(x)\sin(y)$, then:
+\begin{align*}
+u_x &= \sinh(x)\sin(y)\\
+u_{xx} &= \cosh(x)\sin(y)\\
+u_y &= 1+\cosh(x)\cos(y)\\
+u_{yy} &= -\cosh(x)\sin(y) \\
+\implies \Delta u &= u_{xx} + u_{yy} = 0
+\end{align*}
+Hence $u$ is harmonic.  So, we can determine a harmonic conjugate v(x,y):
+\begin{align*}
+    u_x &= v_y \\
+    &= \sinh(x)\sin(y) \\
+\implies v &= -\sinh(x)\cos(y) + k(x) \;\;\;\;\;\;\;\;\;\;\;\;\;\; \text{(where k(x) is to be determined)} \tag{3.6.3}\\
+\\
+    v_x &= -\cosh(x)\cos(y) + k'(x) \\
+    &= -u_y = -1-\cosh(x)\cos(y) \\
+\implies v &= -x -\sinh(x)\cos(y) + m(y) \;\;\;\;\;\;\;\;\;\;\; \text{(where m(y) is to be determined)} \tag{3.6.4}
+\end{align*}
+From (3.6.3) and (3.6.4) we conclude that: $v = -x -\sinh(x)\cos(y)$ is the harmonic conjugate (up to a constant).\\
+\\
+Note: $k(x)=-x$ and $m(y)=0$.
 
 \newpage
 \noindent\textbf{3.7 (H).} Show that there is no real-valued function \(g:\mathbb{C}\to\mathbb{R}\) such that the function
@@ -228,5 +285,19 @@ is holomorphic at any point \(z\in\mathbb{C}\). \hfill (4 marks)
 
 \textbf{ANSWER:}\\
 \\
+Let us assume that $g:\mathbb{C} \to \mathbb{R}$ is such that: $f(z) = |z|^2 + ig(z)$ is holomorphic at some $z \in \mathbb{C}$.  
+Then there is some domain $D \subset \mathbb{C}$ and such that $z \in D$ in which $f$ is holomorphic.
+Then we have:
+\begin{align*}
+    f(x+iy) &= (x^2 + y^2) + ig(x,y) \\
+    &= u(x,y) + ig(x,y)
+\end{align*}
+This means that both $u$ and $g$ must be harmonic functions.  Now:
+\begin{align*}
+    u_x &= 2x \quad u_{xx} = 2 \\
+    u_y &= 2y \quad u_{yy} = 2 \\
+    \implies \Delta u &= u_{xx} + u_{yy} = 4
+\end{align*}
+As $\Delta u \not\equiv 0$ we conclude that $u$ is not harmonic and $f$ can't be holomorphic - no matter what $g(z)$ is.
 
 \end{document}
