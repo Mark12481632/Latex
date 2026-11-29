@@ -1,0 +1,196 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}  % Provides \mathbb and other symbols
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{xcolor}
+\usepackage{amsthm}
+\usepackage{tcolorbox}     % For colored boxes
+\usepackage[table]{xcolor} % For coloring table cells
+\usepackage{array}         % For better table alignment
+\usepackage{mdframed}
+\usepackage{cancel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\newcommand{\answer}{\vspace{3\baselineskip}\textbf{ANSWER:}}
+\newcommand{\question}[2]{\textbf{Question #1}\quad #2}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{\fill} % Adds vertical space to center the title block vertically
+
+{\Huge Complex Analysis} \\[0.5cm] % Title 2
+{\Huge Home Work 4}\\[1.5cm] % Title 3
+{\Large Student: Mark Roberts [26-712-224]}\\[0.5cm] % Student ID
+{\Large \today} % Date, \today adds today's date
+
+\vspace*{\fill}
+\end{titlepage}
+\newpage
+
+\noindent\textbf{4.1.} Determine whether each of the following complex series is convergent.
+\begin{align*}
+\text{(i)}\quad &\sum_{n=0}^{\infty}\left(\cos\frac{n\pi}{7}+i\sin\frac{n\pi}{7}\right)\\
+\text{(ii)}\quad &\sum_{n=0}^{\infty}\frac{i^n}{(n+1)^2}\\
+\text{(iii)}\quad &\sum_{n=0}^{\infty}\frac{(1+2i)^n}{3^n}
+\end{align*}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+(i) For any convergent complex series: $\sum_{n=1}^{\infty} a_n$ we must have that: $|a_n| \to 0$.  In this case:
+\begin{align*}
+    a_n &= \cos\left(\frac{n\pi}{7}\right) + i\sin\left(\frac{n\pi}{7}\right) \\
+    \implies |a_n| &= 1 \;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\; \forall n \in \mathbb{N} 
+\end{align*}
+Hence the series can't be convergent.\\
+\\
+(ii) For this series if we apply the \textbf{ratio test} - where $a_n = \frac{i^n}{(n+1)^2}$:
+\begin{align*}
+    \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right| &= \lim_{n \to \infty} \left|\frac{(n+1)^2}{(n+2)^2}i \right| \\
+    &= 1
+\end{align*}
+So this tells us nothing.  However, we can split the sum as follows:
+\begin{align*}
+    \sum_{n=0}^{\infty} \frac{i^n}{(n+1)^2} &= \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)^2} + i\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+2)^2} \tag{4.1.1}
+\end{align*}
+Now both sums on the RHS of (4.1.1) consist of terms that alternate in sign and tend monotonically to zero.  The \textbf{"alternating series"} test guarantees that both sums
+on the RHS converge and so the sum on the LHS must also.\\
+\\
+(iii) The general term of the series is: $a_n = \frac{(1+2i)^n}{3^n}$.  Applying the \textbf{ratio test} gives:
+\begin{align*}
+    \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right| &= \lim_{n \to \infty} \left|\frac{1+2i}{3} \right| \\
+    &= \sqrt{5}/3
+\end{align*}
+As $\sqrt{5}/3 < 1$ we know that the series must converge.
+
+\newpage
+\noindent\textbf{4.2.} For each of the following power series, compute the radius of convergence and hence determine at which points \(z\in\mathbb{C}\) the series defines a holomorphic function.
+\begin{align*}
+\text{(i)}\quad &\sum_{n=1}^{\infty}(-1)^n\frac{z^n}{n^3}\\
+\text{(ii) (\textbf{H})}\quad &\sum_{n=0}^{\infty}z^{3n}\qquad\text{(4 marks)}\\
+\text{(iii) (\textbf{H})}\quad &\sum_{n=1}^{\infty}\frac{z^n}{n^n}\qquad\text{(4 marks)}\\
+\text{(iv)}\quad &\sum_{n=0}^{\infty}n!z^n
+\end{align*}
+\par\noindent (v) The \textit{Bessel function} of order \(r\):
+\begin{align*}
+J_r(z)&:=\left(\frac{z}{2}\right)^r\sum_{n=0}^{\infty}\frac{(-1)^n}{n!(n+r)!}\left(\frac{z}{2}\right)^{2n}
+\end{align*}
+\noindent\textit{You may not use Exercise 4.3 without proof.}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+(i) The radius of convergence is given by:
+\begin{align*}
+    R &= \lim_{n \to \infty} \left| \frac{a_n}{a_{n+1}}\right| \tag{4.2.1}\\
+    &= \lim_{n \to \infty} \left[\frac{n+1}{n}\right]^3 \\
+    &= 1
+\end{align*}
+(a) As the radius of convergence for this series is 1, the power series will converge absolutely for all $z \in \mathbb{C}$ for which $|z| < 1$.\\
+\\
+(b) Consequently, this series represents a function that is holomorphic on the domain defined by the open disc of radius 1 about the origin.\\
+\\
+(ii) (a) Here let us set $y=z^3$, then the series becomes: $\sum_{n=0}^{\infty} y^n$ and we know that this series has radius of convergence 1.  Hence $z^3$ has radius of
+convergence 1 $\implies z$ also has radius of convergence 1. \\
+\\
+(b) This function (as a series) is holomorphic on the domain defined by the open disc of radius 1 about the origin.\\
+\\
+(iii)(a) Applying the radius of convergence check (4.2.1), we obtain:
+\begin{align*}
+    R &= \lim_{n \to \infty} \left| \frac{(n+1)^{(n+1)}}{n^n}\right| \\
+    &= \infty
+\end{align*}
+
+\newpage
+\noindent
+This means that this series will converge $\forall z \in \mathbb{C}$.\\
+\\
+(b) Consequently, this series is holomorphic everywhere - i.e. it is an "entire" function.\\
+\\
+(iv)(a) Again using the radius of convergence formula (4.2.1):
+\begin{align*}
+    R &= \lim_{n \to \infty} \left| \frac{n!}{(n+1)!}\right| \\
+    &= \lim_{n \to \infty} \frac{1}{n+1} \\
+    &= 0
+\end{align*}
+Consequently, this function convverges ONLY for $z=0$\\
+\\
+(b) This function is nowhere holomorphic.
+
+\newpage
+\noindent\textbf{4.3.} Prove the following generalisations of Example 2.46: let \((a_n)_{n=0}\subset\mathbb{C}\) be a sequence of complex numbers, and \(z_0\in\mathbb{C}\). Let \(R\geq 0\) be the radius of convergence of the power series as defined in Definition 2.40 in the lectures.
+\begin{enumerate}
+\item[(i)] Suppose that \(l=\lim_{n\to\infty}\frac{|a_{n+1}|}{|a_n|}\) exists. Then \(R=1/l\).
+\item[(ii)] Suppose that \(l=\lim_{n\to\infty}|a_n|^{1/n}\) exists. Then \(R=1/l\).
+\end{enumerate}
+\noindent\textit{Extra\(^{*}\): Show that \(R=\frac{1}{\limsup_{n\to\infty}|a_n|^{1/n}}\) (i.e. in (ii) it is not necessary to assume that the limit exists.)}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+
+\newpage
+\noindent\textbf{4.4.} For each integer \(k\geq 1\), find a power series with radius of convergence 1 such that \((1+z)^{-k}=\sum_{n=0}^{\infty}a_nz^n\) for all \(z\in D_1(0)\).
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+
+\newpage
+\noindent\textbf{4.5 (H).} Let the function \(f:\mathbb{C}\to\mathbb{C}\) be defined by
+\begin{align*}
+f(z)&:=\begin{cases}
+\frac{\sin z}{z} & z\neq 0,\\
+1 & z=0.
+\end{cases}
+\end{align*}
+By using a power series, prove that \(f\) is holomorphic on \(\mathbb{C}\). \hfill (6 marks)
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+
+\newpage
+\noindent\textbf{4.6 (H).} Let \(p(n)\) be a polynomial of degree \(k\geq 1\) (\(k\) an integer).
+\begin{enumerate}
+\item[(i)] Show that the power series \(\displaystyle\sum_{n=0}^{\infty}p(n)z^n\) has radius of convergence 1.
+\item[(ii)] Show that there exists a polynomial \(q(z)\) of degree at most \(k\) such that
+\begin{align*}
+\sum_{n=0}^{\infty}p(n)z^n&=q(z)(1-z)^{-(k+1)}\quad\text{for all }z\in D_1(0).
+\end{align*}
+\textit{Hint: Use induction.} \hfill (11 marks)
+\end{enumerate}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+
+\newpage
+\noindent\textbf{4.7.} Let \(\omega\in\mathbb{C}\) be such that \(\omega^3=1\) but \(\omega\neq 1\).
+\begin{enumerate}
+\item[(i)] Express the function \(e^z+e^{\omega z}+e^{\omega^2z}\) as a power series.
+\item[(ii)] Hence find the value of \(\displaystyle\sum_{n=0}\frac{8^n}{(3n)!}\).
+\item[(iii)] Find the value of \(\displaystyle\sum_{n=0}\frac{27^n}{(3n+1)!}\).
+\end{enumerate}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+
+\end{document}
