@@ -1,0 +1,298 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}  % Provides \mathbb and other symbols
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{xcolor}
+\usepackage{amsthm}
+\usepackage{tcolorbox}     % For colored boxes
+\usepackage[table]{xcolor} % For coloring table cells
+\usepackage{array}         % For better table alignment
+\usepackage{mdframed}
+\usepackage{cancel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\newcommand{\answer}{\vspace{3\baselineskip}\textbf{ANSWER:}}
+\newcommand{\question}[2]{\textbf{Question #1}\quad #2}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{\fill} % Adds vertical space to center the title block vertically
+
+{\Huge Complex Analysis} \\[0.5cm] % Title 2
+{\Huge Home Work 5}\\[1.5cm] % Title 3
+{\Large Student: Mark Roberts [26-712-224]}\\[0.5cm] % Student ID
+{\Large \today} % Date, \today adds today's date
+
+\vspace*{\fill}
+\end{titlepage}
+\newpage
+
+\noindent\textbf{5.1 (H).}
+\begin{enumerate}
+\item[(i)] Find all complex solutions \(z\in\mathbb{C}\) to the equation
+\begin{align*}
+\cos z=0.
+\end{align*}
+\item[(ii)] Describe the set of solutions \(z\in\mathbb{C}\) to the equation
+\begin{align*}
+\frac{z^2-1}{z^2+1}=w,
+\end{align*}
+considering all possible values of \(w\in\mathbb{C}\).
+\item[(iii)] The complex tangent function is defined by
+\begin{align*}
+\tan z:=\frac{\sin z}{\cos z}
+\end{align*}
+for all complex numbers \(z\in\mathbb{C}\) such that \(\cos z\neq 0\). Show that \(\tan z\) is complex periodic and find a period \(\alpha\in\mathbb{C}^{*}\) for it with the smallest possible modulus \(|\alpha|\).
+\item[(iv)] What is the range of \(\tan:\{z\in\mathbb{C}:\cos z\neq 0\}\to\mathbb{C}\)? \hfill (14 marks)
+\end{enumerate}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+(i) We know that: $\cos{(z)} = \frac{1}{2}[\exp{(iz)} + \exp{(-iz)}]$, hence:
+\begin{align*}
+    \cos{(z)} &= 0 \\
+    \implies \frac{1}{2}[\exp{(iz)} + \exp{(-iz)}] &= 0 \\
+    \implies \exp{(2iz)} &= -1 \\
+    \implies 2iz &= i[\pi + 2k \pi] \;\;\;\;\;\; \forall k \in \mathbb{Z} \\
+    \implies z&= \frac{\pi}{2} + k \pi \;\;\;\;\;\; \forall k \in \mathbb{Z}
+\end{align*}
+(ii) We are given that:
+\begin{align*}
+    \frac{z^2 - 1}{z^2 + 1} = w
+\end{align*}
+Rearranging this equation we obtain:
+\begin{align*}
+    (1-w)z^2 = w+1 \tag{5.1.1} \\
+    z^2 = \frac{w+1}{1-w} \tag{5.1.2}
+\end{align*}
+From (5.1.1) we can see that if $w=1$ there can be no solution - so we restrict ourselves to the case $w \ne 1$.
+In this case we find that $z^2$ must satisfy equation (5.1.2).
+
+\newpage
+\noindent
+Hence: $z=\pm \sqrt{(\frac{w+1}{1-w})}$ - where the complex square-root is taken - will give the two possible solutions.\\
+\\
+(iii) Using the identities for $\cos{(z)}$ and $\sin{(z)}$, we obtain:
+\begin{align*}
+    \tan{(z)} &= \left(\frac{1}{i}\right)\frac{\exp{(iz)} - \exp{(-iz)}}{\exp{(iz)} + \exp{(-iz)}} \\
+    &= \left(\frac{1}{i}\right)\frac{\exp{(2iz)} - 1}{\exp{(2iz)} + 1}
+\end{align*}
+This suggests that $\tan{(z)}$ has complex period $\pi$, since:
+\begin{align*}
+    \tan{(z+\pi)} &= \left(\frac{1}{i}\right)\frac{\exp{(2i(z+\pi)} - 1}{\exp{(2i(z+\pi))} + 1} \\
+    &= \left(\frac{1}{i}\right)\frac{\exp{(2iz)} - 1}{\exp{(2iz)} + 1} \;\;\;\;\;\;\;\; \text{(since $\exp{(2\pi i)=1})$} \tag{5.1.3}\\
+    &= \tan{(z)}
+\end{align*}
+(iv) Except for the factor of $(1/i)$ the expression for (5.1.3) is the same as that in part (ii) - except we have now replaced
+$w \to wi$.  Which means that we obtain: 
+\begin{align*}
+    \frac{\exp{(2iz)} - 1}{\exp{(2iz)} + 1} &= wi \\
+ &= \frac{t^2 - 1}{t^2 + 1} \;\; \text{(where $t=\exp{(iz)}$)} \\
+ \implies t^2(1-wi) &= 1+wi \tag{5.1.4}
+\end{align*}
+Now (5.1.4) has a solution if $wi \ne 1 \implies w \ne -i$. Also $t \ne 0$ as the exponential can never be zero - hence $1+wi=0 \implies w=i$ is also an excluded value.\\
+Hence, $\tan{(z)}$ can take any value in $\mathbb{C} \setminus \{i, -i\}$. 
+
+\newpage
+\noindent\textbf{5.2 (Be careful with complex logarithms!).} Let \(\operatorname{Log}:\mathbb{C}\setminus\mathbb{R}_{-}\to\mathbb{C}\) denote the principal branch of logarithm as defined in lectures. Show that
+\begin{align*}
+\operatorname{Log}(1+i)^2=2\operatorname{Log}(1+i)
+\end{align*}
+but that
+\begin{align*}
+\operatorname{Log}(-1+i)^2\neq 2\operatorname{Log}(-1+i).
+\end{align*}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+In the first case we have that: $(1+i) = [\sqrt{2}\exp{(i \pi/4)}]$.  Hence:
+\begin{align*}
+    \text{Log}(1+i)^2 &= \text{Log}(2 \exp{(i \pi/2)}) \\
+    &= \log{(2)} + i \frac{\pi}{2} \tag{5.2.1}
+\end{align*}
+We also have that:
+\begin{align*}
+    \text{Log}(1+i) &= \text{Log}(\sqrt{2}) + \left(i \frac{\pi}{4}\right) \\
+    \implies 2\text{Log}(1+i) & = 2\left[\log{\sqrt{2}} + i \frac{\pi}{4}\right] \\
+    &= \log{2} + i \frac{\pi}{2} \tag{5.2.2}
+\end{align*}
+Clearly (5.2.1) and (5.2.2) agree - as was to be shown.\\
+\\
+Now consider: $(-1+i) = [\sqrt{2}\exp{(i 3\pi/4)}]$.  Here we have:
+\begin{align*}
+    \text{Log}(-1+i)^2 &= \text{Log}(2\exp{(i 3\pi/2)}) \\
+    &= \text{Log}(2\exp{(-i \pi/2)}) \;\;\;\;\;\;\;\;\;\; \text{(Using $Arg()$)} \\
+    &= \log{(2)} - i \frac{\pi}{2}  \tag{5.2.3}
+\end{align*}
+We also have that:
+\begin{align*}
+    \text{Log}(-1+i) &= \text{Log}(\sqrt{2}) + \left(i 3\frac{\pi}{4}\right) \\
+    \implies 2\text{Log}(-1+i) & = 2\left[\log{\sqrt{2}} + i 3\frac{\pi}{4}\right] \\
+    &= \log{2} + i \frac{3\pi}{2} \tag{5.2.4}
+\end{align*}
+In this case (5.2.3) and (5.2.4) do not agree - as was to be shown.
+
+\newpage
+\noindent\textbf{5.3.} Find all possible values of \((-1)^i\).
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+To determine the power of a complex number, $z \in \mathbb{C}$, we use the method of first determining the complex logarithm:
+$$ w = \log{(z)}$$
+and then raise it to the appropriate power:
+$$ y = \exp{(p w)}; \;\; \text{ where p is the power.}$$\\
+\\
+In our case this becomes:
+$$ w = \log{(-1)} = i\left(\pi + 2k\pi\right) \;\; k \in \mathbb{Z}$$.
+From which:
+$$ (-1)^{i} = \exp{(wi)} = \exp{(-\pi + 2k\pi)} \;\;\;\; k \in \mathbb{Z}$$
+This, of course leads to an infinite set of values as $k \in \mathbb{Z}$ varies.
+
+\newpage
+\noindent\textbf{5.4 (H).} Evaluate the following integrals:
+\begin{enumerate}
+\item[(i)]
+\begin{align*}
+\int_\gamma(\operatorname{Im}z)^3\,dz,
+\end{align*}
+where \(\gamma\) is the rectangle with vertices \(\pm i\), \(2\pm i\) with anti-clockwise orientation.
+\item[(ii)]
+\begin{align*}
+\int_\gamma z^5\,dz,\qquad \gamma(t):=t\cos(4\pi t)+it^2\sin(2\pi t),\qquad t\in[0,1].
+\end{align*}
+\hfill (11 marks)
+\end{enumerate}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+\\
+(i) The path to be taken is shown below:
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{Diagrams/CA_HW_5_Q4.png}
+\end{center}
+And we will "break up" the integral into 4 paths:
+\begin{align*}
+    \int_{\gamma} (Im(z))^3\: dz = \int_{\gamma_1} (Im(z))^3\: dz + \int_{\gamma_2} (Im(z))^3\: dz + \int_{\gamma_3} (Im(z))^3\: dz + \int_{\gamma_4} (Im(z))^3\: dz
+\end{align*}
+For path 1: $\gamma_1(t) = 2t - i$ for $t \in [0,1] \implies \gamma_1'(t)=2$\\
+For path 2: $\gamma_2(t) = 2 + (2t-1)i$ for $t \in [0,1] \implies \gamma_2'(t)=2i$\\
+For path 3: $\gamma_3(t) = (2-2t) + i$ for $t \in [0,1] \implies \gamma_3'(t)=-2$\\
+For path 4: $\gamma_4(t) = (1-2t)i$ for $t \in [0,1] \implies \gamma_4'(t)=-2i$\\
+Now we can evaluate the four integrals above:
+
+\newpage
+\noindent
+\begin{align*}
+    \int_{\gamma_1} (Im(z))^3\: dz &= \int_{0}^{1} (-1)^3 \gamma_1'(t) \: dt \\
+    &= \int_{0}^{1} -2 \: dt \\
+    &= -2 \tag{5.4.1}
+\end{align*}
+\begin{align*}
+    \int_{\gamma_2} (Im(z))^3\: dz &= \int_{0}^{1} [(2t-1)]^3 \gamma_2'(t) \: dt \\
+    &= \int_{0}^{1} [(2t-1)]^3(2i) \: dt \\
+    &= 2i\int_{0}^{1} [(2t-1)]^3 \: dt \\
+    &= 0 \tag{5.4.2}
+\end{align*}
+\begin{align*}
+    \int_{\gamma_3} (Im(z))^3\: dz &= \int_{0}^{1} (1)^3 \gamma_3'(t) \: dt \\
+    &= \int_{0}^{1} -2 \: dt \\
+    &= -2 \tag{5.4.3}
+\end{align*}
+\begin{align*}
+    \int_{\gamma_4} (Im(z))^3\: dz &= \int_{0}^{1} [(1-2t)]^3 \gamma_4'(t) \: dt \\
+    &= \int_{0}^{1} [(1-2t)]^3(-2i) \: dt \\
+    &= -2i\int_{0}^{1} [(1-2t)]^3 \: dt \\
+    &= 0 \tag{5.4.4}
+\end{align*}
+To obtain the integral we want we need to add (5.4.1), (5.4.2), (5.4.3) and (5.4.4) - which gives a value of -4.\\
+\\
+(ii) The path is: $\gamma(t)=t\cos{(4\pi t)} + it^2\sin{(2\pi t)} \; (t \in [0,1])$.\\
+The integrand is $z^5$ which is continuous and has a primitive of $z^6/6$ on the path $\gamma$..  Hence:
+\begin{align*}
+    \int_{\gamma} z^5 \: dz &= \frac{\gamma(1)^6}{6} - \frac{\gamma(0)^6}{6} \\
+    &= \frac{(1)^6}{6} - \frac{(0)^6}{6} \\
+    &= \frac{1}{6}
+\end{align*}
+
+\newpage
+\noindent\textbf{5.5.} This exercise explores how to evaluate the integral
+\begin{align*}
+\int_\gamma\frac{1}{\sqrt{z^2-1}}\,dz \tag{5.1}
+\end{align*}
+where \(\gamma\) is an ellipse of the form \(\frac{(\operatorname{Re}z)^2}{a^2}+\frac{(\operatorname{Im}z)^2}{b^2}=1\) for some \(a>1\) and \(b>0\), with anti-clockwise orientation, and the integrand is interpreted as a suitable continuous branch.
+\par\noindent First, consider the path \(\gamma\):
+\begin{enumerate}
+\item[(i)] Sketch a diagram showing the path \(\gamma\) and the points \(z=\pm1\).
+\item[(ii)] Find a parametrisation of \(\gamma\).
+\end{enumerate}
+\noindent Next, we look for a suitable branch of the integrand.
+\begin{enumerate}
+\item[(iii)] Given a fixed \(z\in\mathbb{C}\setminus\{\pm1\}\), suppose that \(w_0\in\mathbb{C}\) is such that \(w_0^2=(z^2-1)^{-1}\). Find all solutions \(w\) of
+\begin{align*}
+w^2=(z^2-1)^{-1}
+\end{align*}
+in terms of \(w_0\).
+\end{enumerate}
+\noindent Now we want to define a function \(w(z)\) that is continuous with respect to \(z\) on the image of \(\gamma\) and satisfies \(w(z)^{-2}=z^2-1\). Then \(w\) can be used as a suitable branch of \(\frac{1}{\sqrt{z^2-1}}\) for evaluating the integral (5.1).
+\begin{enumerate}
+\item[(iv)] Let \([-1,1]\) denote the closed interval \([-1,1]\) in the real line, thought of as a subset of the complex plane.
+\par Show that
+\begin{align*}
+w(z):=|z^2-1|^{-1/2}e^{-\frac{i}{2}(\operatorname{Arg}(z-1)+\operatorname{Arg}(z+1))}
+\end{align*}
+defines a continuous function \(w:\mathbb{C}\setminus[-1,1]\to\mathbb{C}^{*}\), that satisfies \(w(z)^2=(z^2-1)^{-1}\).
+\par What happens to the value of \(w(z)\) as \(z\) approaches \((-1,1)\)?
+\end{enumerate}
+\noindent Thus \(w\) is a continuous branch of \(\frac{1}{\sqrt{z^2-1}}\) on the set \(\mathbb{C}\setminus[-1,1]\).
+\begin{enumerate}
+\item[(v)] Add the branch cut along \([-1,1]\) to your sketch. Deduce that \(w\) is continuous on \(\gamma\).
+\item[(vi)] Are there any other continuous functions \(v:\operatorname{Image}\gamma\to\mathbb{C}^{*}\) satisfying \(v(z)^2=(z^2-1)^{-1}\)?
+\end{enumerate}
+\noindent Now suppose that \(a\) and \(b\) satisfy \(a^2-b^2=1\).
+\begin{enumerate}
+\item[(vii)] Show that the path integral
+\begin{align*}
+\int_\gamma\frac{1}{\sqrt{z^2-1}}\,dz,
+\end{align*}
+where \(\frac{1}{\sqrt{z^2-1}}\) is a branch continuous on \(\gamma\), is equal either to \(2\pi i\) or to \(-2\pi i\), depending on the choice of branch.
+\end{enumerate}
+
+\vspace{1cm}
+
+\textbf{ANSWER:}\\
+(i) The diagram of the (example) ellipse is shown below - with a positive orientation:
+\begin{center}
+    \includegraphics[width=0.5\textwidth]{Diagrams/CA_HW_5_Q5_i.png}
+\end{center}
+(ii) The most obvious paramaterization for $\gamma$ would be:
+\begin{align*}
+    \gamma(t) = a \cos(t) + ib \sin(t) \;\;\;\;\;\;\;\; t \in [0,1]
+\end{align*}
+(iii) Well, I can come up with the desired function since it is GIVEN in part (iv).\\
+We have that: $\omega^2 = (z^2-1)^{-1}$.  From which:
+\begin{align*}
+    (z^2-1)^{-1} &= \exp{[\log{|z^2-1|^{-1}} - i \text{Arg}(z^2-1)]} \\
+    &= \log{|z^2-1|^{-1}} \exp{[- i \text{Arg}(z^2-1)]} \\
+    &= \log{|z^2-1|^{-1}} \exp{[- i \text{Arg}((z-1)(z+1)]} \\
+    &= \log{|z^2-1|^{-1}} \exp{[-i (\text{Arg}(z-1) + \text{Arg}(z+1))]} \\
+    \\
+    \implies (z^2-1)^{-1/2} &= \log{|z^2-1|^{-1/2}} \exp{[-\frac{i}{2} (\text{Arg}(z-1) + \text{Arg}(z+1))]} \\
+    &= \log{|z^2-1|^{-1/2}} e^{-\frac{i}{2}(\text{Arg}(z-1) + \text{Arg}(z+1))}
+\end{align*}
+\end{document}

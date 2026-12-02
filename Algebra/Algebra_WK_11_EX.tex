@@ -1,0 +1,343 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage[table]{xcolor}
+\usepackage{amsthm}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{mdframed}
+\usepackage{cancel}
+\usepackage[margin=2.5cm]{geometry}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setcounter{MaxMatrixCols}{11}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{\fill}
+{\Huge Algebra}\\[0.5cm]
+{\Huge Home Work 11}\\[1.5cm]
+{\Large Student: 26-712-224}\\[0.5cm]
+{\Large \today}\par
+\vspace{2cm}
+{\normalsize ``I wrote these solutions fully myself und would like to receive feedback on these''\par}
+\vspace*{\fill}
+\end{titlepage}
+
+\noindent\textbf{A)} Let \(R_1\) and \(R_2\) be two (not necessary commutative) rings.
+\begin{enumerate}
+\item[(1)] Show that the set \(R=R_1\times R_2\), endowed with following additions and multiplications
+\begin{align*}
+(a_1,a_2)+(b_1,b_2)&=(a_1+b_1,a_2+b_2)
+\quad\text{and}\\
+(a_1,a_2)\cdot(b_1,b_2)&=(a_1\cdot b_1,a_2\cdot b_2),
+\end{align*}
+is a ring which is commutative if and only if \(R_1\) and \(R_2\) are commutative.
+\item[(2)] Show that the projections \(p_1:R\to R_1\), \((a_1,a_2)\mapsto a_1\), and \(p_2:R\to R_2\), \((a_1,a_2)\mapsto a_2\), are morphism of rings.
+\item[(3)] Is the map \(i_1:R_1\to R\), \(a\to(a,0)\), a morphism of rings?
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+(1) Given that $R_1$ and $R_2$ are rings then $R=R_1 \times R_2$ with the defined operations is both a commutative Group - with $(0,0)$ as neutral element - and
+a monoid with $(1,1)$ playing the role of unity - and hence is a ring itself if distributivity holds.  I will only check distributivity:
+\begin{align*}
+    (a_1,a_2).[(b_1,b_2) + (c_1,c_2)] &= (a_1,a_2).(b_1+c_1, b_2+c_2) \\
+    &= (a_1.(b_1 + c_1), a_2.(b_2+c_2)) \\
+    &= (a_1.b_1 + a_1.c_1, a_2.b_2 + a_2.c_2) \\
+    &= (a_1.b_1,a_2.b_2) + (a_1.c_1,a_2.c_2) \\
+    &= (a_1,a_2).(b_1,b_2) + (a_1,a_2).(c_1,c_2)
+\end{align*}
+In a similar way we could prove:
+$$[(a_1,a_2) + (b_1,b_2)].(c_1,c_2) = (a_1,a_2).(c_1,c_2) + (b_1,b_2).(c_1,c_2)$$
+and hence distributivity holds.\\
+\\
+I will now concentrate on the "commutativity" question.\\
+\\
+\underline{\textbf{Assume $R_1$ and $R_2$ commutative.}}\\
+We only need prove that the monoid $(R,.)$ is commutative.  Take any $a_i,b_i \in R_i$ ($i=1,2$):
+\begin{align*}
+    (a_1,a_2) . (b_1,b_2) &= (a_1 . b_1, a_2 . b_2) \\
+    &= (b_1 . a_1, b_2 . a_2) \;\;\;\;\;\;\;\;\;\; \text{(as $R_1$ and $R_2$ commutative)}\\
+    &= (b_1,b_2) . (a_1,a_2) \;\;\;\;\;\;\;\; \text{(hence $R$ commutative)}
+\end{align*}
+\underline{\textbf{Assume $R$ commutative.}}
+\begin{align*}
+    (a_1,a_2) . (b_1,b_2) &= (b_1,b_2) . (a_1,a_2) \;\;\;\;\;\;\;\;\;\;\;\;\;\;\; \text{(as $R$ commutative)} \\
+\implies (a_1.b_1, a_2.b_2) &= (b_1.a_1, b_2.a_2) \\
+\implies a_1.b_1 &= b_1.a_1 \text{ and } a_2.b_2 = b_2.a_2 \;\;\;\;\;\;\;\; \text{(i.e. $R_1$ and $R_2$ commutative)}
+\end{align*}
+(2) We will prove that $p_1 : R \to R_1$, where: $p_1(a_1,a_2) \mapsto a_1$.  The idea would be the same for $p_2$.\\
+\\
+We only need to check that $p_1$ (or $p_2$) acts as both a group morphism and monoid morphism AND maps between monoid identities.\\
+\textbf{Group Morphism:}
+\begin{align*}
+    p_1((a_1,a_2) + (b_1,b_2)) &= p_1((a_1 + b_1,a_2+b_2)) \\
+    &= a_1 + b_1 \\
+    &= p_1((a_1,a_2)) + p_1((b_1,b_2))
+\end{align*}
+\textbf{Monoid Morphism:}
+\begin{align*}
+    p_1((a_1,a_2)(b_1,b_2)) &= p_1((a_1 . b_1,a_2 . b_2)) \\
+    &= a_1 . b_1 \\
+    &= p_1((a_1,a_2)) . p_1((b_1,b_2))
+\end{align*}
+\textbf{Monoid Identity:}
+\begin{align*}
+    p_1(1,1) &= 1 \;\;\;\;\;\;\;\;\;\; \text{(1 is identity in $R_1$ and $R_2$ and (1,1) is identity in $R$)}
+\end{align*}
+Hence $p_1$ and $p_2$ are ring morphisms.\\
+\\
+(3) The map $i_1(a) = (a,0)$ is not a ring morphism since the identity of $R_1$ - namely 1 - is not mapped to the
+identity of $R$ - namely $(1,1)$.\\
+\\
+\textit{Note: Assumption for both $R_1$ and $R_2$ is that they are both non-zero rings.  Otherwise, it is possible that $i_1$
+is a morphism if $1=0$ for ring $R_2$.}
+
+\newpage
+\noindent\textbf{B)} Let \(R\) be a (not necessary commutative) ring. An element \(e\in R\) is called an idempotent if \(e\cdot e=e\).
+\begin{enumerate}
+\item[(1)] In the case where \(R=R_1\times R_2\) as in the previous exercise, show that \((1,0)\) and \((0,1)\) are idempotents. More generally, show that the idempotents of \(R\) are exactly the elements \((e_1,e_2)\) where \(e_1\in R_1\) and \(e_2\in R_2\) are idempotents.
+\item[(2)] Let \(e\in R\) be an idempotent. Show that \(e_0:=1-e\) is also an idempotent of \(R\).
+\item[(3)] From now on we assume that \(R\) is commutative. Show that the ideal \((e)=\{a\cdot e\mid a\in R\}\) is a ring for the addition and multiplication induced from \(R\). Is \(R\cdot e\) a subring of \(R\)?
+\item[(4)] Show that the map \(\phi:R\to(R\cdot e)\times(R\cdot e_0)\), given by \(x\mapsto(x\cdot e,x\cdot e_0)\), is an isomorphism of rings. (As in (2), \(e_0=1-e\).)
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+(1) We first demonstrate that $(1,0), (0,1)$ are both idempotents of $R$:
+\begin{align*}
+    (1,0).(1,0) &= (1.1, 0.0) \\
+    &= (1,0) \\
+    \\
+    (0,1).(0,1) &= (0.0, 1.1) \\
+    &= (0,1)
+\end{align*}
+In general if $(a,b) \in R$ is idempotent then:
+\begin{align*}
+    (a,b).(a,b) &= (a,b) \;\;\;\;\;\;\;\;\;\;\;\;\;\; \text{(definition of idempotent)} \\
+    &= (a.a, b.b) 
+\end{align*}
+From which we conclude that $a.a=a$ and $b.b=b$ - i.e. that $a$ is idempotent in $R_1$ and $b$ is idempotent in $R_2$.\\
+\\
+(2) Check $e_0 = 1-e$ is idempotent:
+\begin{align*}
+    e_0 . e_0 &= (1-e).(1-e) \\
+    &= 1 - 1.e - e.1 + e.e \\
+    &= 1 - e - e + e \\
+    &= 1 - e \\
+    &= e_0
+\end{align*}
+(3) To show that $(e)$ is a ring with $(+, .)$ induced from $R$.\\
+As $(e)$ is an ideal we know it is a commutative group and closed under multiplication.  But we must also show that it has its own unit for multiplication.\\
+The unit element for $(e)$ is $e$, since for any $a.e \in (e)$ we have that: $(a.e).e=a.e^2=a.e$ and as $R$ is commutative we also
+have that: $e.(a.e) = a.e^2=a.e$.  So, $(e)$ is indeed a ring in its own right with unit element $e$.
+
+\newpage
+\noindent
+As $(e)$ is an ideal it must be the case that: $R.(e) = (e)$.  If we assume that $1 \notin (e)$ - i.e. $e$ is not invertible - it is clear that $R.e$ will not contain 1
+and hence can't be a subring of $R$.\\
+\\
+(4) Firstly we should note that, as $e$ and $e_0$ are idempotent, both $(e)$ and $(e_0)$ will be rings in their own right as shown in part (3).
+Then $(e)=R.e$ and $(e_0)=R.e_0$.  The respective units are $e$ and $e_0$.\\
+\\
+We have to show 4 things.  The map is (i) injective, (ii) surjective, (iii) is a homomorphism.\\
+\\
+(i) Take $a,b \in R$ and assume that: $\phi(a) = \phi(b)$.  Then:
+\begin{align*}
+    &(a.e,a.e_0) = (b.e,b.e_0) \\
+    \implies &(a.e - b.e, a.e_0 -b.e_0) = (0,0) \\
+    \implies &((a-b).e, (a-b).e_0) = (0,0) \\
+    \implies &(a-b).e = 0 \text{ and } (a-b).e_0 = 0 \\
+    \implies &(a-b).e = 0 \text{ and } (a-b).(1-e) = 0 \\
+    \implies &(a-b).e = 0 \text{ and } (a-b).1 - (a-b).e = 0 \\
+    \implies &(a-b).1 = 0 \;\;\;\;\;\;\;\;\;\;\;\;\;\; \text{(since $(a-b).e = 0$)} \\
+    \implies &(a-b).1 = 0 \\
+    \implies &a = b.
+\end{align*}
+Hence, $\phi$ is injective.\\
+\\
+(ii) Take any $(a.e, b.e_0) \in (R.e) \times (R.e_0)$ - clearly this is the image of $(a,b)$ under $\phi$.  Hence, $\phi$ is surjective.\\
+\\
+(iii) To show that $\phi$ is a homomorphism.  Take $a,b \in R$:
+\begin{align*}
+    \phi(a+b) &= ((a+b).e, (a+b).e_0) \\
+    &= (a.e + b.e, a.e_0 + b.e_0) \\
+    &= (a.e, a.e_0) + (b.e, b.e_0) \\
+    &= \phi(a) + \phi(b)
+\end{align*}
+Also:
+\begin{align*}
+    \phi(a.b) &= ((a.b).e, (a.b).e_0) \\
+    &= (a.b.e, a.b.e_0) \\
+    &= (a.b.e^2, a.b.e_0^2) \;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\;\; \text{(as $e$ and $e_0$ idempotent)} \\
+    &= (a.e.b.e, a.e_0.b.e_0)\;\;\;\;\;\;\;\;\;\;\;\;\;\; \text{(as $R$ commutative)} \\
+    &= (a.e, a.e_0).(b.e,b.e_0) \\
+    &= \phi(a).\phi(b)
+\end{align*}
+The unit element for $R$ is 1 - lets see how that maps:
+\begin{align*}
+    \phi(1) &= (1.e) \times (1.e_0) \\
+ &=(e,e_0)
+\end{align*}
+clearly, this is the unit element for $(R.e) \times (R.e_0)$.\\
+\\
+We have now shown that $\phi$ is an isomorphism between $R$ and $(R\cdot e)\times(R\cdot e_0)$.
+\newpage
+\noindent\textbf{C)} Let \(d\geq2\) be a square-free integer (i.e., \(d\) is not divisible by \(p^2\) for any prime number \(p\)). Let \(F\subset\mathbb{R}\) be the subset consisting of elements of the form \(\alpha+\beta\sqrt{d}\) where \(\alpha,\beta\in\mathbb{Q}\).
+\begin{enumerate}
+\item[(1)] Show that \(F\) is a subring of \(\mathbb{R}\).
+\item[(2)] Show that \(F\) is a field.
+\item[(3)] Show that the map
+\begin{align*}
+\sigma:F\to F,\qquad \alpha+\beta\cdot\sqrt{d}\mapsto\alpha-\beta\cdot\sqrt{d}
+\end{align*}
+is an isomorphism of rings.
+\item[(4)] (Optional) Show that the automorphism group of the ring \(F\) is \(\{\operatorname{Id}_F,\sigma\}\).
+\item[(5)] Let \(\operatorname{Mat}_{2,2}(\mathbb{Q})\) be the ring of \(2\times2\)-matrices. Show that the map
+\begin{align*}
+\varphi:F\to\operatorname{Mat}_{2,2}(\mathbb{Q}),\qquad
+\alpha+\beta\cdot\sqrt{d}\mapsto
+\begin{pmatrix}
+\alpha & \beta\cdot d\\
+\beta & \alpha
+\end{pmatrix}
+\end{align*}
+is a morphism of rings.
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+(1) We simply need to show that F is both a group (clearly with neutral 0) and a monoid (clearly with unity 1) and distribution law holds.\\
+\\
+(i) Let $\alpha_1 + \beta_1 \sqrt{d}, \: \alpha_2 + \beta_2 \sqrt{d} \in F$, then:
+\begin{align*}
+    (\alpha_1 + \beta_1 \sqrt{d}) + (\alpha_2 + \beta_2 \sqrt{d}) = (\alpha_1 + \alpha_2) + (\beta_1 + \beta_2)\sqrt{d} \: \in F
+\end{align*}
+Hence F is an abelian group since $\alpha_1,\alpha_2,\beta_1,\beta_2 \in \mathbb{R}$ and $\mathbb{R}$ is abelian.\\
+\\
+(ii) Now we show that F is closed under multiplication:
+\begin{align*}
+    (\alpha_1 + \beta_1 \sqrt{d}).(\alpha_2 + \beta_2 \sqrt{d}) = (\alpha_1 . \alpha_2 + d . \beta_1 . \beta_2 ) + (\alpha_1.\beta_2 + \alpha_2.\beta_1)\sqrt{d} \: \in F
+\end{align*}
+In this case not only is F closed under multiplication itb is also commutative as $\mathbb{R}$ is.\\
+\\
+(iii) Lastly we show that it is distributive - we will only show this on one side as other side uses same logic.
+\begin{align*}
+    (\alpha_1 + \beta_1 \sqrt{d}).[(\alpha_2 + \beta_2 \sqrt{d}) + (\alpha_3 + \beta_3 \sqrt{d})] & = (\alpha_1 + \beta_1 \sqrt{d}).[(\alpha_2 + \alpha_3) + (\beta_2 + \beta_3)\sqrt{d}]\\
+    &= \alpha_1(\alpha_2 + \alpha_3) + d.\beta_1.(\beta_2 + \beta_3)) \\
+    &\quad\quad + [\alpha_1.(\beta_2 + \beta_3) + \beta_1.(\alpha_2 + \beta_3)]\sqrt{d} \\
+    &= \alpha_1.\alpha_2 + d.\beta_1.\beta_2 + (\alpha_1.\beta_2 + \alpha_2.\beta_1)\sqrt{d} \\
+    &\quad\quad\alpha_1.\alpha_3 + d.\beta_1.\beta_3 + (\alpha_1.\beta_3 + \alpha_3.\beta_1)\sqrt{d} \\
+    &= (\alpha_1 + \beta_1 \sqrt{d}).(\alpha_2 + \beta_2 \sqrt{d}) \\
+    &\quad\quad + (\alpha_1 + \beta_1 \sqrt{d}).(\alpha_3 + \beta_3 \sqrt{d})
+\end{align*}
+Hence, distribution law holds and we have shown that F is a subring of $\mathbb{R}$.
+
+\newpage
+\noindent
+(2) To show that F is a field we need to show that every non-zero element is invertible.\\
+Take $a + b\sqrt{d}$, then:
+\begin{align*}
+    (a + b\sqrt{d})^{-1} &= \frac{1}{a + b\sqrt{d}} \\
+    &= \frac{1}{a + b\sqrt{d}} \frac{a - b\sqrt{d}}{a - b\sqrt{d}} \\
+    &= \frac{a - b\sqrt{d} }{a^2 - d.b^2} \\
+    &= a' + b'\sqrt{d}
+\end{align*}
+Where $a'=a/(a^2 - d.b^2),\:b'=a/(a^2 - d.b^2)$ are both in $\mathbb{Q}$.  Also, note that $a^2-d.b^2 \ne 0$, since if it
+were zero we would have that $d=(a/b)^2$.  I.e. $d$ would be a positive square integer - contrary to assumption.\\
+\\
+(3) Here $\sigma:F \to F$ can be shown to be a isomorphism as follows:\\
+(i) \textbf{$\sigma$ is injective:}\\
+\begin{align*}
+    \sigma(a + b\sqrt{d}) &= \sigma(a' + b'\sqrt{d}) \\
+    \implies a-b\sqrt{d} &= a' - b'\sqrt{d} \\
+    \implies a-a' &= (b-b')\sqrt{d} \tag{C.2.1}
+\end{align*}
+The LHS of (C.2.1) is a rational quantity and that on the RHS irrational.  This identity can only hold if $a=a'$ and we must then
+conclude that $b=b'$.  Injectivity has now been established.\\
+\\
+(ii) \textbf{$\sigma$ is surjective:}\\
+Clearly given any $a - b \sqrt{d}$ this is the image of $a + b \sqrt{d}$ under $\sigma$ - hence $\sigma$ is surjective.\\
+\\
+(iii) \textbf{$\sigma$ maps between identities:}\\
+Clearly $1 \in F$ is the identity element and $\sigma(1) = 1$ - so this holds.\\
+\\
+(iv) \textbf{$\sigma$ is a group morphism:}\\
+Let $(a_1+b_1\sqrt{d}), (a_2+b_2\sqrt{d}) \in F$, then:
+\begin{align*}
+    \sigma((a_1+b_1\sqrt{d}) + (a_2+b_2\sqrt{d})) &= \sigma((a_1 + a_2) + (b_1 + b_2)\sqrt{d}) \\
+    &= (a_1 + a_2) - (b_1 + b_2)\sqrt{d} \\
+    &= \sigma(a_1 + b_1\sqrt{d}) + \sigma(a_2 + b_2\sqrt{d})
+\end{align*}
+(v) \textbf{$\sigma$ is a monoid morphism:}\\
+\begin{align*}
+    \sigma((a_1+b_1\sqrt{d}).(a_2+b_2\sqrt{d})) &= \sigma((a_1 . a_2 + d . b_1 . b_2) + (a_1.b_2 + a_2.b_1)\sqrt{d}) \\
+    &= (a_1 . a_2 + d . b_1 . b_2 ) - (a_1.b_2 + a_2.b_1)\sqrt{d} \\
+    &= \sigma(a_1 + b_1\sqrt{d}) . \sigma(a_2 + b_2\sqrt{d})
+\end{align*}
+Hence, we have established all the conditions necessary for $\sigma$ be be a ring homomorphism.\\
+\\
+(4) \\
+\\
+(5) We know that F is a ring - established above and $Mat_{2,2}(\mathbb{Q})$ is known to be a ring.\\
+Here, we simply need to establish that $\varphi : F \to Mat_{2,2}(\mathbb{Q})$ is a ring morphism.  This means
+showing it maps between unity and that it is both a group and monoid morphism.\\
+\\
+(i) \textbf{$\varphi$ maps between unity:}\\
+\begin{align*}
+    \varphi(1) &= \varphi(1 + 0 \sqrt{d})\\
+    &=
+\begin{pmatrix}
+1 & 0\\
+0  & 1
+\end{pmatrix}
+\end{align*}
+(ii) \textbf{$\varphi$ group morphism:}\\
+\begin{align*}
+    \varphi((a_1 + b_1\sqrt{d}) + (a_2 + b_2\sqrt{d})) &= \varphi((a_1 + a_2) + (b_1 + b_2)\sqrt{d})\\
+    &=
+\begin{pmatrix}
+a_1+a_2 & (b_1 + b_2)\sqrt{d}\\
+b_1 + b_2  & a_1+a_2
+\end{pmatrix} \\
+&= \begin{pmatrix}
+a_1 & b_1\sqrt{d}\\
+b_1  & a_1
+\end{pmatrix} + \begin{pmatrix}
+a_2 & b_2\sqrt{d}\\
+b_2  & a_2
+\end{pmatrix}
+\end{align*}
+(iii) \textbf{$\varphi$ monoid morphism:}\\
+\begin{align*}
+    \varphi((a_1 + b_1\sqrt{d}).(a_2 + b_2\sqrt{d})) &= \varphi((a_1.a_2 + d.b_1.b_2) + (a_1.b_2 + a_2.b_1)\sqrt{d})\\
+    &=
+\begin{pmatrix}
+a_1.a_2 + d.b_1.b_2 & (a_1.b_2 + a_2.b_1)d\\
+a_1.b_2 + a_2.b_1  & a_1.a_2 + d.b_1.b_2
+\end{pmatrix} \\
+&= \begin{pmatrix}
+a_1 & d.b_1\\
+b_1  & a_1
+\end{pmatrix} \begin{pmatrix}
+a_2 & d.b_2\\
+b_2  & a_2
+\end{pmatrix}
+\end{align*}
+Proof now complete.
+\end{document}
