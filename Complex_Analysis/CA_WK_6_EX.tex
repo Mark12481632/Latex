@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}  % Provides \mathbb and other symbols
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{xcolor}
+\usepackage{amsthm}
+\usepackage{tcolorbox}     % For colored boxes
+\usepackage[table]{xcolor} % For coloring table cells
+\usepackage{array}         % For better table alignment
+\usepackage{mdframed}
+\usepackage{cancel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\newcommand{\answer}{\vspace{3\baselineskip}\textbf{ANSWER:}}
+\newcommand{\question}[2]{\textbf{Question #1}\quad #2}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{\fill} % Adds vertical space to center the title block vertically
+
+{\Huge Complex Analysis} \\[0.5cm] % Title 2
+{\Huge Home Work 6}\\[1.5cm] % Title 3
+{\Large Student: Mark Roberts [26-712-224]}\\[0.5cm] % Student ID
+{\Large \today} % Date, \today adds today's date
+
+\vspace*{\fill}
+\end{titlepage}
+\newpage
+
+\noindent\textbf{6.1 (H).} Let \(R>2\). Without evaluating the integral, show that
+\[
+\left|\int_{\partial D_R(0)}\frac{\operatorname{Log}(z^2)}{z^2+z+1}\,\mathrm{d}z\right|
+\leq 2\pi R\frac{\pi+2\log R}{R^2-R-1}.
+\]
+\emph{Recall that \(\operatorname{Log}\) denotes the principal branch of logarithm.}\par
+\hfill (10 marks)
+\newpage
+\noindent\textbf{6.2.} Each of the following path integrals is equal to zero. Explain why in each case.
+\[
+\begin{array}{ll}
+\text{(i)}\quad \displaystyle\int_{\partial D_1(1)}\frac{1}{z+1}\,\mathrm{d}z
+&\text{(iii)}\quad \displaystyle\int_{\partial D_1(0)}z|z|^2\,\mathrm{d}z\\[1em]
+\text{(ii)}\quad \displaystyle\int_{\partial D_3(i)}\frac{1}{(z-2)^4}\,\mathrm{d}z
+&\text{(iv)}\quad \displaystyle\int_{\partial D_2(0)}\frac{1}{1+e^z}\,\mathrm{d}z
+\end{array}
+\]
+\newpage
+\noindent\textbf{6.3.} Evaluate the path integral
+\[
+\int_\gamma\frac{1}{1+z^2}\,\mathrm{d}z,
+\]
+for each of the following paths \(\gamma\) \textendash{} in each case, \(\gamma\) is oriented anti-clockwise:
+\[
+\text{(i)}\quad\partial D_1(1)
+\qquad\text{(ii)}\quad\partial D_1(i)
+\qquad\text{(iii)}\quad\partial D_2(0)
+\]
+\emph{Hint: Use partial fractions.}
+\newpage
+\noindent\textbf{6.4 (H).} \quad (i) Evaluate the path integral
+\[
+\int_{\partial D_1(0)}z^m\,\mathrm{d}z
+\]
+for all integers \(m\in\mathbb{Z}\).\par
+\noindent (ii) For each positive integer \(n\in\mathbb{N}\), find the value of the path integral
+\[
+\int_{\partial D_1(0)}\left(z+\frac{1}{z}\right)^{2n}\frac{\mathrm{d}z}{z}.
+\]
+\noindent (iii) Use your answer to evaluate the integrals
+\[
+\int_0^{2\pi}\cos^{2n}t\,\mathrm{d}t,
+\qquad \text{and}\qquad
+\int_0^{2\pi}\cos^{2n+1}t\,\mathrm{d}t
+\]
+for all positive integers \(n\in\mathbb{N}\).\par
+\hfill (15 marks)
+\newpage
+\noindent\textbf{6.5.} In lectures, we stated that the slit complex plane \(\mathbb{C}\setminus\mathbb{R}_{-}\) is simply connected. The aim of this exercise is to prove this statement.\par
+\noindent Show that, given any two paths \(\gamma_0,\gamma_1:[0,1]\to\mathbb{C}\setminus\mathbb{R}_{-}\) with matching endpoints \(\gamma_0(0)=\gamma_1(0)\) and \(\gamma_0(1)=\gamma_1(1)\), there exists a homotopy \(H:[0,1]^2\to\mathbb{C}\setminus\mathbb{R}_{-}\) between them.
+
+
+\end{document}
