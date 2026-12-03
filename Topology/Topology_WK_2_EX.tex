@@ -68,10 +68,10 @@ Union condition: Let $(U_i = (-\infty, a_i))_{i \in I}$ be a collection of open 
  &= \bigcup_{i \in I} (-\infty, a_i) \tag{1.1}
 \end{align*}
 In (1.1) if \underline{any} $U_i = (-\infty, \infty)$ then, clearly: $J=(-\infty, \infty) \in \mathcal{U}$. If all $a_i < \infty$, then consider
-the set $A=\{a_i\;|\;i \in I\} \subset \mathbb{R}$.  Let $a = Sup(A) \in (\mathbb{R} \cup \infty)$ (as: $a=\infty$ possible). Then it should be clear that: $J=(-\infty, a) \in \mathcal{U}$.\\
+the set $A=\{a_i\;|\;i \in I\} \subset \mathbb{R}$.  Let $a = \text{Sup}(A) \in (\mathbb{R} \cup \infty)$ (as: $a=\infty$ possible). Then it should be clear that: $J=(-\infty, a) \in \mathcal{U}$.\\
 Hence the union of any collection of elements from $\mathcal{U}$ is again in $\mathcal{U}$.\\
 \\
-Intersection condition: Let $(U_i = (-\infty, a_i))_{i=1}^m$ be a finite collection of open sets from $\mathcal{U}$.  In this case let: $a=min_i(a_i)$.\\
+Intersection condition: Let $(U_i = (-\infty, a_i))_{i=1}^m$ be a finite collection of open sets from $\mathcal{U}$.  In this case let: $a=\min_i(a_i)$.\\
 Then it is clear that:
 \begin{align*}
  I &= \bigcap_{i=1}^m U_i \\
@@ -195,7 +195,7 @@ then $f^{-1}(B) \in \mathcal{U}$.\\
 (i) $A^\circ = A \iff A \text{ is open}$. \\
 (a) $A^\circ = A \implies A \text{ is open}$.  By definition:
 \begin{align*}
- A^\circ = \bigcup_{O \subset A} O \subset A \;\;\;\;\;\;\;\;\; \text{where O is open} \tag{5.1}
+ A^\circ = \bigcup_{O \subset A} O \subset A \;\;\;\;\;\;\;\;\; \text{where $O$ is open} \tag{5.1}
 \end{align*}
 From (5.1) we see that $A^\circ$ is defined as the union of a collection of open sets - and so must be open.  As $A^\circ = A$, then
 $A$ must be open.\\
@@ -288,7 +288,7 @@ As:
 \begin{align*}
 C=X \setminus (X \setminus C)
 \end{align*}
-It is clear that $X \setminus C$ is open and hence $(X-C) \in \mathcal{U}$.\\
+It is clear that $X \setminus C (\ne \emptyset)$ is open and hence $(X-C) \in \mathcal{U}$.\\
 But, from the definition of a base for $\mathcal{U}$, there is an index $I\subset\mathbb{N}$ s.t
 \begin{align*}
 X \setminus C=\bigcup_{i\in I} b_i
@@ -305,7 +305,7 @@ Let:
 \begin{align*}
 D=\{x_n \mid x_n\neq x\}
 \end{align*}
-and $D$ is countably infinite.\\
+and $D$ is countable.\\
 Hence: $(X \setminus D)\in\mathcal{U}$, i.e. we have found an
 open set in $\mathcal{U}$ s.t.
 \begin{align*}
@@ -329,7 +329,7 @@ To demonstrate this we can take an open set in $\mathcal{U}_{\mathbb{R}}$ and sh
 image is NOT an open set in $\mathcal{U}$.\\
 \\
 Take $(0,1) \in \mathcal{U}_{\mathbb{R}}$, clearly $f^{-1}((0,1)) = (0,1)$.
-However, $\mathbb{R} \setminus (0,1)$ is not a countable set - and hence not open in $\mathcal{U}$.\\
+However, $\mathbb{R} \setminus (0,1)$ is uncountable - and hence not open in $\mathcal{U}$.\\
 \qed
 
 
