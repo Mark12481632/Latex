@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}  % Provides \mathbb and other symbols
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage[table]{xcolor} % For coloured boxes and table cells
+\usepackage{amsthm}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{mdframed}
+\usepackage{cancel}
+\usepackage[margin=2.5cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{\fill}
+{\Huge Algebra} \\[0.5cm]
+{\Huge Home Work 7}\\[1.5cm]
+{\Large Student: 26-712-224}\\[0.5cm]
+{\Large \today}\par
+\vspace{2cm}
+{\normalsize "I wrote these solutions fully myself und would like to receive feedback on these"\par}
+\vspace*{\fill}
+\end{titlepage}
+
+\newpage
+\noindent
+
+\noindent\textbf{A)} Let \(G\) be a finite group and let \(p\) be the smallest prime number dividing
+\(\mathop{\mathrm{card}}(G)\). Assume that \(G\) has a subgroup \(H\) such that \(\mathop{\mathrm{card}}(G/H)=p\).
+
+Let \(X=G/H\), and consider the action of \(G\) on \(X\) given by
+\((g,xH)\mapsto gxH\). Let \(\rho\colon G\to\mathop{\mathrm{Bij}}(X,X)\) be the associated morphism,
+i.e., for \(g\in G\), the map \(\rho(g)\colon X\to X\) is given by
+\(\rho(g)(xH)=gxH\).
+\begin{enumerate}
+  \item[(1)] Given a coset \(xH\), show that \(\mathop{\mathrm{Stab}}_G(xH)=xHx^{-1}\).
+  \item[(2)] Deduce that \(\mathop{\mathrm{Ker}}(\rho)=\bigcap_{x\in G}xHx^{-1}\); this is the largest
+        normal subgroup of \(G\) contained in \(H\).
+  \item[(3)] What is the cardinality of \(\mathop{\mathrm{Bij}}(X,X)\)?
+  \item[(4)] Deduce that the cardinality of \(\mathop{\mathrm{Im}}(\rho)\) is \(p\).
+  \item[(5)] Deduce from the previous question that \(\mathop{\mathrm{Ker}}(\rho)=H\). Conclude that \(H\) is normal in \(G\).
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+
+\newpage
+\noindent\textbf{B)} Let \(G\) be a finite group.
+\begin{enumerate}
+  \item[(1)] Let \(H\subsetneq G\) be a strict subgroup of \(G\). Show that \(G\)
+        cannot be equal to the union \(\bigcup_{g\in G}gHg^{-1}\).
+        Said differently, there exists an element \(h\in G\) such that
+        \(h\notin gHg^{-1}\) for any \(g\in G\).
+  \item[(2)] Let \(G\) be a group acting transitively on a set \(X\) which has at least
+        two elements. Use question (1) to show that there exists an element \(h\in G\)
+        such that \(X^h\) is empty, i.e., \(h\) has no fixed points.
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+
+\newpage
+\noindent\textbf{C)} Let \(G\) be a finite group with \(\mathop{\mathrm{card}}(G)=p^2\cdot q\) with
+\(p<q\) two prime numbers. We denote by \(s_p\) the number of \(p\)-Sylow
+subgroups of \(G\), and similarly for \(q\).
+\begin{enumerate}
+  \item[(1)] Show that \(s_q\in\{1,p^2\}\).
+  \item[(2)] Show that the subset of elements of order \(q\) in \(G\) is the disjoint
+        union of the subsets \(S-\{1\}\) for \(S\in\mathop{\mathrm{Syl}}_q(G)\).
+        Deduce that there are \((q-1)\cdot s_q\) elements of order \(q\) in \(G\).
+  \item[(3)] Assume that \(s_q\ne 1\). Use (2) to show that the subset
+        \[
+          T=G-\left(\bigcup_{S\in\mathop{\mathrm{Syl}}_q(G)} S-\{1\}\right)
+        \]
+        is the unique \(p\)-Sylow subgroup of \(G\).
+  \item[(4)] Use the previous questions to show that \(G\) has either a normal
+        \(p\)-Sylow subgroup or a normal \(q\)-Sylow subgroup.
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+
+\end{document}

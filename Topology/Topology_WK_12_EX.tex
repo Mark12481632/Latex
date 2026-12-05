@@ -1,0 +1,140 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{ulem}
+\usepackage[table]{xcolor}
+\usepackage{tikz-cd}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{mdframed}
+\usepackage{cancel}
+\usepackage{hyperref}
+
+% Set the top margin
+\geometry{top=1in}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{\fill}
+{\Huge Topology} \\[0.5cm]
+{\Huge Home Work 12}\\[1.5cm]
+{\Large Student: 26-712-224}\\[0.5cm]
+{\Large \today}\par
+
+\vspace{2cm}
+{\normalsize "I wrote these solutions fully myself und would like to receive feedback on them"\par}
+
+\vspace*{\fill}
+\end{titlepage}
+
+\newpage
+
+\noindent\textbf{Exercise 1.}
+\begin{enumerate}
+\item[a)] The following topological spaces belong to three distinct homotopy equivalence classes. Group those which have the same homotopy type. You do not need to rigorously justify your answers, but provide a brief informal sentence (or a picture) to explain your thinking.
+\begin{enumerate}
+\item[i)] The solid torus \(S^1\times D^2\), where \(D^2\) is the disc.
+\item[ii)] The punctured torus \(T^2\setminus\{x_0\}\), where \(x_0\in T^2\).
+\item[iii)] The cylinder \(S^1\times[0,1]\).
+\item[iv)] The infinite cylinder \(S^1\times\mathbb R\).
+\item[v)] Three-dimensional space minus the three nonnegative coordinate rays:
+\[
+\mathbb R^3\setminus\bigl(\{(x,0,0):x\geq0\}\cup\{(0,y,0):y\geq0\}\cup\{(0,0,z):z\geq0\}\bigr).
+\]
+\item[vi)] \(\{x\in\mathbb R^2:\|x\|>1\}\).
+\item[vii)] \(\{x\in\mathbb R^2:\|x\|<1\}\).
+\item[viii)] \(S^1\cup(\mathbb R\times\{0\})\).
+\item[ix)] \(\mathbb R^2\setminus([0,\infty)\times\{0\})\).
+\end{enumerate}
+In viii), \(S^1\subset\mathbb R^2\) is the unit circle, and the union is taken in \(\mathbb R^2\).
+\item[b)] Classify the following symbols up to homotopy type. Regard each symbol as a subset of \(\mathbb R^2\) equipped with the subspace topology inherited from the usual Euclidean topology on \(\mathbb R^2\). You do not need to justify your answer.
+\[
+\Gamma\ \Delta\ \Theta\ \Lambda\ \Xi\ \Pi\ \Sigma\ \Upsilon\ \Phi\ \Psi\ \Omega\ 
+\oplus\ \odot\ \circledast\ \ominus\ \circledcirc\ \infty\ \heartsuit\ \bigstar
+\]
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 2.}
+\begin{enumerate}
+\item[i)] If \(p_1:\widetilde X_1\to X_1\) and \(p_2:\widetilde X_2\to X_2\) are covering maps, show that \(p_1\times p_2:\widetilde X_1\times\widetilde X_2\to X_1\times X_2\) is a covering map.
+\item[ii)] Write down explicitly a covering map \(p:\mathbb R^2\to T^2\). For an evenly covered open set \(U\subset T^2\), draw \(p^{-1}(U)\) (without justification).
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 3.}\enspace Consider the figure-eight graph \(X\) on the left:
+\begin{center}
+\includegraphics[width=0.24\linewidth]{Diagrams/Topology_WK_12_Q3_1.png}\qquad
+\includegraphics[width=0.18\linewidth]{Diagrams/Topology_WK_12_Q3_2.png}
+\end{center}
+\begin{enumerate}
+\item[a)] Describe a map \(p:\widetilde X\to X\) showing that the graph on the right is a cover of \(X\) of degree \(3\). Where are the vertices mapped? Where is each edge mapped? You do not need to give a formal definition of \(p\) or a full proof that it is a covering map.
+\item[b)] Find at least three more covers of degree \(3\) of \(X\).
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 4.}\enspace Consider the covering map \(p:(0,\infty)\times\mathbb R\to\mathbb R^2\setminus\{0\}\),
+\[
+p(r,\theta)=r(\cos 2\pi\theta,\sin 2\pi\theta).
+\]
+For each of the following paths in \(\mathbb R^2\setminus\{0\}\), find a lift to \((0,\infty)\times\mathbb R\) under \(p\):
+\begin{enumerate}
+\item[i)] \(f(t)=(2-t,0)\), with \(t\in[0,1]\).
+\item[ii)] \(g(t)=((1+t)\cos 2\pi t,(1+t)\sin 2\pi t)\), with \(t\in[0,1]\).
+\item[iii)] \(f\cdot g\).
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 5.}\enspace Using the definition \(\mathbb{RP}^2=S^2/\{\pm1\}\), show that the quotient map \(p:S^2\to\mathbb{RP}^2\) is a covering map of degree \(2\). Let \(N=(0,0,1)\) be the North pole and set \(x_0=p(N)\).
+\begin{enumerate}
+\item[i)] Fix a loop \(\alpha\) based at \(x_0\), and let \(\widetilde\alpha\) be its lift with \(\widetilde\alpha(0)=N\). If \(\widetilde\alpha\) is not a loop in \(S^2\), what is \(\widetilde\alpha(1)\)?
+\item[ii)] Show that if \(\widetilde\alpha\) is not a loop in \(S^2\), then \(\alpha\cdot\alpha\) lifts to a loop.
+\item[iii)] Show that \(\pi_1(\mathbb{RP}^2,x_0)\) has two elements, and hence is isomorphic to \(\mathbb Z/2\mathbb Z\).
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 6.}\enspace Prove that the following maps are coverings and find the number of preimages of any point in the target (check that it does not depend on the point):
+\begin{enumerate}
+\item[i)] \(f:\mathbb C\setminus\{0\}\to\mathbb C\setminus\{0\}\), \(f(z)=z^n\), where \(n\geq1\).
+\item[ii)] \(g:\mathbb C\to\mathbb C\setminus\{0\}\), \(g(z)=e^z\).
+\item[iii)*] \(p:\mathbb C\setminus p^{-1}(C)\to\mathbb C\setminus C\), where \(p\) is a polynomial of degree \(d\geq1\) and \(C\) is its set of critical values. Recall that \(w\in C\) is a critical value if \(p(z_0)=w\) and \(p'(z_0)=0\) for some \(z_0\in\mathbb C\).
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\end{document}

@@ -53,8 +53,11 @@ This map is known as stereographic projection. Let $\mathcal{U}_{\mathbb{R}_\inf
 \item[(iii)] Prove that $\{(a,b) : a,b \in \mathbb{R}\} \cup \mathcal{B}_\infty$ form a basis for $\mathcal{U}_{\mathbb{R}_\infty}$. (You can use the face that arcs on $\mathbb{S}^1$ form a base for its topology.)
 \end{enumerate}
 
-\clearpage
+\vspace{1cm}
+\noindent
+Answer:\\
 
+\newpage
 \noindent\textbf{Exercise 2.}
 The goal of this exercise is to prove that the Hausdorff property is not preserved by quotients. Consider two lines on the plane $L_0 = \{(x,0); x \in \mathbb{R}\}$, $L_1 = \{(x,1); x \in \mathbb{R}\}$, and equip $L = L_0 \cup L_1$ with the topology induced by $\mathbb{R}^2$. Now consider the equivalence relation on $L$ defined as
 \begin{align*}
@@ -81,8 +84,33 @@ and define the space $X = L/{\sim}$ (with quotient topology), along with the pro
 \end{tikzpicture}
 \end{center}
 
-\clearpage
+\vspace{1cm}
+\noindent
+Answer:\\
+i) A space (X,T) is Hausdorff if given any two distinct points $x,y \in X$ then there exists $U,V \in T$ such that:
+\begin{align*}
+    U \cap V &= \emptyset \\
+    x \in U &\text{ and } y \in V
+\end{align*} 
+Given that $L=L_0 \cup L_1$ let us take two distinct points from this set: $(x,a)$ and $(y,b)$, where $a,b \in \{0,1\}$ and $x,y \in \mathbb{R}$.
+Then we have two cases to consider:\\
+\\
+(a) $a \ne b$.\\
+Take the two open balls: $U=B_{1/2}((x,a))$ and $V=B_{1/2}((y,b))$ they can't intersect purely since $a \ne b$.  Hence, we have found two open sets (balls) that each
+contain only one of $x$ and $y$ and have disjoint intersection.\\
+\\
+(b) $a=b$.\\
+In this case: $x \ne y$ - let $d=|x-y|$.  Then the two open balls: $U=B_{d/2}((x,a))$ and $V=B_{d/2}((y,a))$ can't intersect.  Hence, we have found two open sets (balls) that each
+contain only one of $x$ and $y$ and have disjoint intersection.\\
+\qed
 
+\newpage
+\noindent
+(ii) Consider the two points of L: $(0,0), (0,1)$.  Using the $\mathbb{R}^2$ topology we can find two disjoint open balls that contain each of these two points: $B_{\delta}((0,0))$ and $B_{\delta}((1,0))$ where $0 < \delta < 1/2$.  No matter how small we make $\delta$ there will be
+parts of each of these open sets that will have a negative value in the first component.  Consequently, the image of these two open balls will "overlap" in the $L/\sim$ space.\\
+Consequently,
+
+\newpage
 \noindent\textbf{Exercise 3.}
 The goal of this exercise is to show that two definitions of the torus are topologically equivalent, namely that
 \begin{align*}
@@ -126,8 +154,11 @@ Here the notation is $a+U := \{a+x : x \in U\}$ - this is a translation of the s
 Find a similar formula for $\bar{\psi}^{-1}(V)$ where $V \subset \mathbb{S}^1 \times \mathbb{S}^1$.]
 \end{enumerate}
 
-\clearpage
+\vspace{1cm}
+\noindent
+Answer:\\
 
+\newpage
 \noindent\textbf{Exercise 4.}
 Recall that the real projective space $\mathbb{RP}^n$ is defined as the set of lines going through the origin:
 \begin{align*}
@@ -158,8 +189,11 @@ where $\lambda U = \{\lambda x : x \in U\}$ - this is the homothethy set of $U$ 
 \end{center}
 \end{enumerate}
 
-\clearpage
+\vspace{1cm}
+\noindent
+Answer:\\
 
+\newpage
 \noindent\textbf{Exercise 5.}
 Equip the set $\{0,1\}$ with the discrete topology, let $X = \{0,1\}^{\mathbb{N}}$, and consider the sequence $(e_n)_{n=1}^{\infty}$ in $X$ where $e_i$ has a $1$ in position $i$ and $0$s everywhere else.
 \begin{enumerate}
@@ -167,18 +201,24 @@ Equip the set $\{0,1\}$ with the discrete topology, let $X = \{0,1\}^{\mathbb{N}
 \item[(ii)] Show that $(e_n)$ converges in product topology.
 \end{enumerate}
 
-\clearpage
+\vspace{1cm}
+\noindent
+Answer:\\
 
+\newpage
 \noindent\textbf{Exercise 6. (Universal property for quotient topology.)}
 Let $(X,\mathcal{U})$ be a topological space, and $Y$ a set with a surjective map $p : X \to Y$. Prove that the quotient topology $\mathcal{U}_Y$ on $Y$ is the unique topology of $Y$ such that, for every topological space $(Z,\mathcal{V})$ and map $f : Y \to Z$, $f$ is continuous if and only if $f \circ p : X \to Z$ is continuous.
 \begin{center}
 \begin{tikzcd}[row sep=large,column sep=large]
 & (X,\mathcal{U})
     \arrow[d,"p"]
-    \arrow[dl,dashed,"f\circ p"'] \\
+    \arrow[dl,dashed,"f\circ p"'] \\.
 (Z,\mathcal{V}) & (Y,\mathcal{U}_Y) \arrow[l,"f"]
 \end{tikzcd}
 \end{center}
 
+\vspace{1cm}
+\noindent
+Answer:\\
 
 \end{document}

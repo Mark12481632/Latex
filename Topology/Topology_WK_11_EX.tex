@@ -1,0 +1,120 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{ulem}
+\usepackage[table]{xcolor}
+\usepackage{tikz-cd}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{mdframed}
+\usepackage{cancel}
+\usepackage{hyperref}
+
+% Set the top margin
+\geometry{top=1in}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{\fill}
+{\Huge Topology} \\[0.5cm]
+{\Huge Home Work 11}\\[1.5cm]
+{\Large Student: 26-712-224}\\[0.5cm]
+{\Large \today}\par
+
+\vspace{2cm}
+{\normalsize "I wrote these solutions fully myself und would like to receive feedback on them"\par}
+
+\vspace*{\fill}
+\end{titlepage}
+
+\newpage
+
+\noindent\textbf{Exercise 1.}\enspace Let \(X\) be a topological space and \(x,y\) points in \(X\). Recall that given a path \(\alpha\) from \(x\) to \(y\) (i.e.\ \(\alpha:[0,1]\to X\) with \(\alpha(0)=x,\ \alpha(1)=y\)) we have a natural isomorphism
+\[
+\begin{aligned}
+\phi_\alpha &: \pi_1(X,x)\to\pi_1(X,y)\\
+[\gamma] &\mapsto [\alpha^{-1}\cdot\gamma\cdot\alpha].
+\end{aligned}
+\]
+\begin{enumerate}
+\item[i)] Show that for two paths \(\alpha,\beta\) from \(x\) to \(y\), the isomorphisms \(\phi_\alpha,\phi_\beta\) are equal if and only if \([\alpha\cdot\beta^{-1}]\) belongs to the centre \(Z(\pi_1(X,x))\) of \(\pi_1(X,x)\).
+\item[ii)] Deduce that the isomorphism does not depend on the path if and only if \(\pi_1(X,x)\) is abelian.
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 2.}\enspace Let \(X_1\) and \(X_2\) be topological spaces. Consider the Cartesian product space \(X_1\times X_2\) and let \(p_1\) and \(p_2\) be the projections from it to \(X_1\) and \(X_2\), respectively.
+\par Now let \(\Phi:\pi_1(X_1\times X_2)\to\pi_1(X_1)\times\pi_1(X_2)\) be the map defined by
+\[
+\Phi\bigl([\alpha]\bigr)=\bigl([p_{1*}(\alpha)],[p_{2*}(\alpha)]\bigr).
+\]
+Show that \(\Phi\) is a group isomorphism, and hence
+\[
+\pi_1(X_1\times X_2)\cong\pi_1(X_1)\times\pi_1(X_2).
+\]
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 3.}\enspace For the following, find explicit deformation retractions.
+\begin{enumerate}
+\item[i)] Prove that \(S^n\) is a deformation retract of \(\mathbb R^{n+1}\setminus\{0\}\).
+\item[ii)] Let \(S\subseteq\mathbb R^n\); we say that \(S\) is star-shaped if there exists \(x_0\in S\) such that for any \(x\in S\) the segment connecting \(x\) and \(x_0\) is completely contained in \(S\). Prove that in this case \(\{x_0\}\) is a deformation retract of \(S\).
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 4.}\enspace
+\begin{enumerate}
+\item[i)] Suppose \(X\) is contractible. (That is, the identity map \(\mathrm{id}:X\to X\) is homotopic to the constant map \(C:X\to x_0\) which sends every point to \(x_0\in X\).) Show that:
+\begin{enumerate}
+\item[a)] For any space \(Y\) and continuous \(f:X\to Y\), show that \(f\) is homotopic to a constant map.
+\item[b)] For any space \(Z\) and continuous \(g:Z\to X\), show that \(g\) is homotopic to a constant map.
+\end{enumerate}
+\item[ii)] The antipodal map \(-I:S^n\to S^n\) is the map \((x_1,\ldots,x_{n+1})\mapsto(-x_1,\ldots,-x_{n+1})\). Show that for \(n\) odd, \(-I\) is homotopic to the identity map.
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 5.}\enspace Let \(X\) and \(Y\) be topological spaces, and let \(A\subseteq X\).
+\begin{enumerate}
+\item[i)] Prove that \(A\times Y\) is a deformation retract of \(X\times Y\) if and only if \(A\) is a deformation retract of \(X\).
+\item[ii)] Prove that \(S^1\times\{(1,0)\}\) is a retract of \(S^1\times S^1\), but not a deformation retract.
+\end{enumerate}
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\newpage
+\noindent\textbf{Exercise 6.}\enspace (Fundamental Theorem of Algebra.) Let \(n\geq1\) and \(a_0,\ldots,a_{n-1}\in\mathbb C\). Prove that the polynomial \(p(z)=z^n+a_{n-1}z^{n-1}+\cdots+a_0\) has a complex root.
+
+\vspace{1cm}
+\noindent
+Answer:\\
+\\
+
+\end{document}
